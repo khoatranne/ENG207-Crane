@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Crane Controller</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>Crane Controller</h1>
+            <button id="connectBtn" class="btn primary">Connect BLE</button>
+        </header>
+
+        <main>
+            <div class="card status-card">
+                <h2>Status</h2>
+                <div class="status-grid">
+                    <div class="status-item">
+                        <span class="label">Mode</span>
+                        <span id="modeVal" class="value">Disconnected</span>
+                    </div>
+                    <div class="status-item">
+                        <span class="label">Encoder 1</span>
+                        <span id="e1Val" class="value">0</span>
+                    </div>
+                    <div class="status-item">
+                        <span class="label">Encoder 2</span>
+                        <span id="e2Val" class="value">0</span>
+                    </div>
+                    <div class="status-item">
+                        <span class="label">Motor 1 Speed</span>
+                        <span id="m1Val" class="value">0</span>
+                    </div>
+                    <div class="status-item">
+                        <span class="label">Motor 2 Speed</span>
+                        <span id="m2Val" class="value">0</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="card calibration-card">
+                <h2>Calibration (Step & Set Range)</h2>
+                <div class="calib-grid">
+                    <div class="calib-col">
+                        <h3>Motor 1</h3>
+                        <div class="calib-stats">
+                            <div>Min: <span id="m1MinDisplay">Not set</span></div>
+                            <div>Max: <span id="m1MaxDisplay">Not set</span></div>
+                        </div>
+                        <div class="step-btns">
+                            <button class="btn sm secondary" onclick="stepMotor(1, -100)">-100</button>
+                            <button class="btn sm secondary" onclick="stepMotor(1, -10)">-10</button>
+                            <button class="btn sm secondary" onclick="stepMotor(1, 10)">+10</button>
+                            <button class="btn sm secondary" onclick="stepMotor(1, 100)">+100</button>
+                        </div>
+                        <div class="set-btns">
+                            <button class="btn warning sm" onclick="setMin(1)">Set Min</button>
+                            <button class="btn warning sm" onclick="setMax(1)">Set Max</button>
+                        </div>
+                    </div>
+                    <div class="calib-col">
+                        <h3>Motor 2</h3>
+                        <div class="calib-stats">
+                            <div>Min: <span id="m2MinDisplay">Not set</span></div>
+                            <div>Max: <span id="m2MaxDisplay">Not set</span></div>
+                        </div>
+                        <div class="step-btns">
+                            <button class="btn sm secondary" onclick="stepMotor(2, -100)">-100</button>
+                            <button class="btn sm secondary" onclick="stepMotor(2, -10)">-10</button>
+                            <button class="btn sm secondary" onclick="stepMotor(2, 10)">+10</button>
+                            <button class="btn sm secondary" onclick="stepMotor(2, 100)">+100</button>
+                        </div>
+                        <div class="set-btns">
+                            <button class="btn warning sm" onclick="setMin(2)">Set Min</button>
+                            <button class="btn warning sm" onclick="setMax(2)">Set Max</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="card control-card">
+                <h2>Position Control (%)</h2>
+                <p style="margin-bottom: 15px; font-size: 0.9rem; color: var(--text-secondary);">Set Min/Max above to enable sliders.</p>
+                
+                <div class="control-group">
+                    <label>Motor 1 Target (%)</label>
+                    <input type="range" id="m1TargetSlider" min="0" max="100" value="0" disabled>
+                    <span id="m1TargetVal" class="slider-val">0%</span>
+                    
+                    <label style="color: var(--secondary-color); margin-top: 5px;">Motor 1 Live Position (%)</label>
+                    <input type="range" id="m1LiveSlider" class="live-slider" min="0" max="100" value="0" disabled>
+                    <span id="m1LiveVal" class="slider-val">0%</span>
+                </div>
+                
+                <div class="control-group" style="margin-top: 30px;">
+                    <label>Motor 2 Target (%)</label>
+                    <input type="range" id="m2TargetSlider" min="0" max="100" value="0" disabled>
+                    <span id="m2TargetVal" class="slider-val">0%</span>
+                    
+                    <label style="color: var(--secondary-color); margin-top: 5px;">Motor 2 Live Position (%)</label>
+                    <input type="range" id="m2LiveSlider" class="live-slider" min="0" max="100" value="0" disabled>
+                    <span id="m2LiveVal" class="slider-val">0%</span>
+                </div>
+            </div>
+
+            <div class="card actions-card">
+                <button id="stopBtn" class="btn danger">EMERGENCY STOP</button>
+                <button id="zeroBtn" class="btn warning">Zero Encoders</button>
+            </div>
+            
+            <div class="card terminal-card">
+                <h2>BLE Terminal</h2>
+                <div id="terminal" class="terminal-box"></div>
+            </div>
+        </main>
+    </div>
+    <script src="main.js"></script>
+</body>
+</html>
